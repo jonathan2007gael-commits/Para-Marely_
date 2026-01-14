@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Marely 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+--pink:#ff6fa5;
+--bg1:#24003a;
+--bg2:#000;
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+height:100vh;
+overflow:hidden;
+font-family:'Segoe UI',sans-serif;
+color:white;
+background:radial-gradient(circle at top,var(--bg1),var(--bg2));
+}
+
+/* TOP */
+.top{
+position:absolute;
+top:10px;
+width:100%;
+display:flex;
+justify-content:space-between;
+padding:0 14px;
+font-size:14px;
+opacity:.9;
+}
+
+/* CONTENEDOR */
+.container{
+height:100%;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+/* CARD */
+.card{
+width:360px;
+padding:28px;
+border-radius:30px;
+text-align:center;
+background:rgba(255,255,255,.1);
+backdrop-filter:blur(14px);
+box-shadow:0 30px 80px rgba(0,0,0,.7);
+animation:fade 1.5s ease;
+}
+
+@keyframes fade{
+from{opacity:0;transform:scale(.85)}
+to{opacity:1;transform:scale(1)}
+}
+
+/* FOTOS */
+.photos{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:14px;
+justify-items:center;
+margin-bottom:12px;
+}
+
+.photos img{
+width:90px;
+height:90px;
+border-radius:50%;
+object-fit:cover;
+border:3px solid var(--pink);
+filter:blur(6px);
+transition:.8s;
+}
+
+.photos.show img{
+filter:none;
+}
+
+/* CORAZON */
+.heart{
+font-size:80px;
+cursor:pointer;
+animation:pulse 1.3s infinite;
+}
+
+@keyframes pulse{
+50%{transform:scale(1.18)}
+}
+
+/* TEXTO */
+.message{
+min-height:100px;
+font-size:18px;
+margin-top:10px;
+}
+
+/* BOTONES */
+button{
+margin-top:10px;
+padding:12px 26px;
+border:none;
+border-radius:30px;
+background:linear-gradient(45deg,#ff4d6d,#ff758f);
+color:white;
+font-size:15px;
+cursor:pointer;
+box-shadow:0 12px 30px rgba(255,77,109,.6);
+}
+
+button.alt{
+background:linear-gradient(45deg,#6a5cff,#9b7bff);
+}
+
+button:hover{
+transform:scale(1.06);
+}
+
+.hidden{display:none}
+
+/* PETALOS */
+.petal{
+position:absolute;
+top:-10px;
+font-size:18px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(360deg);
+opacity:0;
+}
+}
+
+/* FUEGOS */
+.fire{
+position:absolute;
+font-size:20px;
+animation:boom 1.4s ease-out forwards;
+}
+
+@keyframes boom{
+to{
+transform:translateY(-220px) scale(2);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="top">
+<div>31 / 10 / 2025 💖</div>
+<div id="count"></div>
+</div>
+
+<div class="container">
+<div class="card">
+
+<div class="photos" id="photos">
+<img src="ella.jpg">
+<img src="yo.jpg">
+<img src="juntos1.jpg">
+<img src="juntos2.jpg">
+</div>
+
+<div class="heart" onclick="next()">❤️</div>
+
+<div class="message" id="text">Toca el corazón…</div>
+
+<button onclick="play()">🎵 Música</button>
+<button class="alt" onclick="night()">🌙 Modo noche</button>
+
+<div id="final" class="hidden">
+<button onclick="yes()">SÍ 💖</button>
+<button onclick="yes()">CLARO QUE SÍ 😍</button>
+</div>
+
+</div>
+</div>
+
+<audio id="music" loop>
+<source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* COUNTDOWN */
+const target=new Date('2025-10-31T00:00:00');
+setInterval(()=>{
+const d=target-new Date();
+document.getElementById("count").innerText=
+Math.max(0,Math.floor(d/86400000))+" días";
+},1000);
+
+/* MUSICA */
+function play(){music.play();}
+
+/* MENSAJES */
+const msgs=[
+"Desde que llegaste a mi vida, todo cambió ✨",
+"Cada recuerdo contigo es un tesoro 💕",
+"Quiero seguir creando momentos a tu lado 🥺",
+"Te amo más de lo que cualquier código podría explicar 💖",
+"¿QUIERES PASAR EL RESTO DE NUESTRAS VIDAS JUNTOS? ❤️"
+];
+
+let i=0;
+
+function typeText(t){
+let s='',n=0;
+text.innerHTML='';
+let it=setInterval(()=>{
+s+=t[n++];
+text.innerHTML=s;
+if(n>=t.length)clearInterval(it);
+},35);
+}
+
+function next(){
+if(i<msgs.length){
+typeText(msgs[i]);
+navigator.vibrate?.(120);
+
+if(i===msgs.length-1){
+final.classList.remove("hidden");
+photos.classList.add("show");
+fireworks();
+}
+i++;
+}
+}
+
+/* NOCHE */
+function night(){
+document.body.style.filter=
+document.body.style.filter ? "" : "hue-rotate(330deg) saturate(1.1)";
+}
+
+/* WHATSAPP */
+function yes(){
+window.location.href=
+"https://wa.me/?text=Sí%20quiero%20pasar%20mi%20vida%20contigo%20💖";
+}
+
+/* PETALOS */
+setInterval(()=>{
+const p=document.createElement("div");
+p.className="petal";
+p.innerText="🌸";
+p.style.left=Math.random()*100+"vw";
+p.style.animationDuration=(Math.random()*3+4)+"s";
+document.body.appendChild(p);
+setTimeout(()=>p.remove(),7000);
+},300);
+
+/* FUEGOS */
+function fireworks(){
+for(let j=0;j<40;j++){
+const f=document.createElement("div");
+f.className="fire";
+f.innerText="✨";
+f.style.left=Math.random()*100+"vw";
+f.style.bottom="0";
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),1400);
+}
+}
+</script>
+
+</body>
+</html>
